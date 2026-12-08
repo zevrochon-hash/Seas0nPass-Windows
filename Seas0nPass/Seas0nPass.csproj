@@ -10,9 +10,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Seas0nPass</RootNamespace>
     <AssemblyName>Seas0nPass</AssemblyName>
-    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
-    <TargetFrameworkProfile>
-    </TargetFrameworkProfile>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
@@ -139,7 +137,6 @@
     <Compile Include="Models\FirmwareVersion.cs" />
     <Compile Include="Models\FirmwareVersionDetector.cs" />
     <Compile Include="Models\ITunesAutomationModel.cs" />
-    <Compile Include="Models\ITunesComAutomationModel.cs" />
     <Compile Include="Models\FreeSpaceModel.cs" />
     <Compile Include="Models\ITunesInfoProvider.cs" />
     <Compile Include="Models\PatchCommandException.cs" />
@@ -166,6 +163,7 @@
     <Compile Include="Models\MainModel.cs" />
     <Compile Include="Models\TetherModel.cs" />
     <Compile Include="Models\UniversalPatch.cs" />
+    <Compile Include="Models\ITunesComAutomationModel.cs" />
     <Compile Include="Presenters\DFUPresenter.cs" />
     <Compile Include="Presenters\DownloadPresenter.cs" />
     <Compile Include="Models\PatchModel.cs" />
@@ -175,7 +173,6 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utils\WinProcessUtil.cs" />
-    <None Include="Properties\AssemblyInfo.tpl" />
     <Compile Include="Utils\SafeDirectory.cs" />
     <Compile Include="Utils\SafeFile.cs" />
     <Compile Include="ScriptResource.Designer.cs">
@@ -184,6 +181,8 @@
       <DependentUpon>ScriptResource.resx</DependentUpon>
     </Compile>
     <Compile Include="Utils\MiscUtils.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Include="Controls\TetherControl.resx">
       <DependentUpon>TetherControl.cs</DependentUpon>
     </EmbeddedResource>
@@ -261,4 +260,4 @@
   <Target Name="AfterBuild">
   </Target>
   -->
-</Project>
+</Project>

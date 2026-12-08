@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-2019
+    runs-on: windows-latest
     permissions:
       contents: write
 
@@ -23,17 +23,8 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
 
-    - name: Check .NET Framework 4.0 availability
-      run: |
-        echo "=== Checking .NET Framework reference assemblies ==="
-        dir "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0" 2>nul && echo "FOUND v4.0" || echo "NOT FOUND v4.0"
-        echo ""
-        echo "=== Registry check ==="
-        reg query "HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" /v Release 2>nul
-      shell: cmd
-
     - name: Build Solution (Release, x86)
-      run: msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.0 /verbosity:detailed
+      run: msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.8 /verbosity:detailed
       shell: cmd
 
     - name: Verify build output
