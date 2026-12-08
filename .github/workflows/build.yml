@@ -20,21 +20,13 @@ jobs:
       with:
         submodules: recursive
 
-    - name: Setup MSBuild
-      uses: microsoft/setup-msbuild@v2
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
 
-    - name: Find .NET Framework reference assemblies
-      run: |
-        echo "=== Searching for .NET Framework reference assemblies ==="
-        dir "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework" /s /b | findstr /i "v4.0"
-        echo "=== Also checking Program Files ==="
-        dir "C:\Program Files\Reference Assemblies\Microsoft\Framework\.NETFramework" /s /b 2>nul | findstr /i "v4.0"
-        echo "=== Checking Windows Kits ==="
-        dir "C:\Program Files (x86)\Windows Kits" /s /b 2>nul | findstr /i "reference assemblies" | findstr /i "v4.0"
-      shell: cmd
-
-    - name: Build Solution (Release, x86)
-      run: msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.0 /verbosity:detailed
+    - name: Build Solution with dotnet msbuild (Release, x86)
+      run: dotnet msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.0 /verbosity:detailed
       shell: cmd
 
     - name: Verify build output
