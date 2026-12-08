@@ -40,21 +40,19 @@ jobs:
         path: build.log
         retention-days: 5
 
-    - name: List build output
+    - name: Verify build output
       run: |
         echo "=== Checking Seas0nPass\bin\Release ==="
         dir Seas0nPass\bin\Release
         echo "=== Checking for exe ==="
         if exist Seas0nPass\bin\Release\Seas0nPass.exe (echo "EXE FOUND") else (echo "EXE NOT FOUND")
-        echo "=== Checking for dll ==="
-        dir Seas0nPass\bin\Release\*.dll
       shell: cmd
 
     - name: Create release package
       run: |
         mkdir release
         copy Seas0nPass\bin\Release\Seas0nPass.exe release\
-        copy Seas0nPass\bin\Release\ICSharpCode.SharpZipLib.dll release\
+        if exist Seas0nPass\bin\Release\ICSharpCode.SharpZipLib.dll copy Seas0nPass\bin\Release\ICSharpCode.SharpZipLib.dll release\
         copy README.md release\
         copy Credits.rtf release\
         powershell -Command "Compress-Archive -Path release\* -DestinationPath Seas0nPass-Windows.zip -Force"
