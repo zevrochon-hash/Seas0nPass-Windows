@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-2022
+    runs-on: windows-2019
     permissions:
       contents: write
 
@@ -23,15 +23,13 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
 
-    - name: Install .NET Framework 4.0.3 Developer Pack
+    - name: Check .NET Framework 4.0 availability
       run: |
-        curl -L -o netfx403_devpack.exe "https://download.microsoft.com/download/2/5/6/256CCCFB-5341-4A8D-A27C-C6F16D89E65F/NDP40-KB2533523-x86-x64-DevPack.exe"
-        start /wait netfx403_devpack.exe /q /norestart
-      shell: cmd
-
-    - name: Verify .NET Framework 4.0 reference assemblies
-      run: |
-        dir "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0" 2>nul && echo "Found v4.0" || echo "NOT FOUND v4.0"
+        echo "=== Checking .NET Framework reference assemblies ==="
+        dir "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0" 2>nul && echo "FOUND v4.0" || echo "NOT FOUND v4.0"
+        echo ""
+        echo "=== Registry check ==="
+        reg query "HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" /v Release 2>nul
       shell: cmd
 
     - name: Build Solution (Release, x86)
