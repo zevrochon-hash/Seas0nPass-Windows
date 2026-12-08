@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
     permissions:
       contents: write
 
@@ -20,13 +20,16 @@ jobs:
       with:
         submodules: recursive
 
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: '8.0.x'
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
+
+    - name: Install .NET Framework 4.8 Targeting Pack
+      run: |
+        choco install netfx-4.8-devpack -y --no-progress --timeout=300
+      shell: cmd
 
     - name: Build Solution (Release, x86)
-      run: dotnet msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.8 /verbosity:detailed
+      run: msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.8 /verbosity:detailed
       shell: cmd
 
     - name: Verify build output
