@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-2022
+    runs-on: windows-2019
     permissions:
       contents: write
 
@@ -23,17 +23,9 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
 
-    - name: Check for .NET Framework reference assemblies
+    - name: Install .NET Framework 4.0 Developer Pack
       run: |
-        echo "=== .NET Framework Reference Assemblies ==="
-        dir "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework" 2>nul
-        echo ""
-        echo "=== Visual Studio 2022 MSBuild ==="
-        dir "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\Bin\MSBuild.exe" 2>nul
-        echo ""
-        echo "=== .NET Framework versions in registry ==="
-        reg query "HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" /v Release 2>nul
-        reg query "HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Client" /v Release 2>nul
+        choco install netfx-4.0-devpack -y --no-progress
       shell: cmd
 
     - name: Build Solution (Release, x86)
