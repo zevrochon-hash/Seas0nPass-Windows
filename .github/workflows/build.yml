@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
     permissions:
       contents: write
 
@@ -23,16 +23,14 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
 
-    - name: Check .NET Framework reference assemblies
+    - name: Find .NET Framework reference assemblies
       run: |
-        dir "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework"
-        echo "=== Checking for v4.0 ==="
-        if exist "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0" (
-          echo "v4.0 found"
-          dir "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0"
-        ) else (
-          echo "v4.0 NOT found"
-        )
+        echo "=== Searching for .NET Framework reference assemblies ==="
+        dir "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework" /s /b | findstr /i "v4.0"
+        echo "=== Also checking Program Files ==="
+        dir "C:\Program Files\Reference Assemblies\Microsoft\Framework\.NETFramework" /s /b 2>nul | findstr /i "v4.0"
+        echo "=== Checking Windows Kits ==="
+        dir "C:\Program Files (x86)\Windows Kits" /s /b 2>nul | findstr /i "reference assemblies" | findstr /i "v4.0"
       shell: cmd
 
     - name: Build Solution (Release, x86)
