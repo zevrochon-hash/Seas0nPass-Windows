@@ -53,14 +53,7 @@ jobs:
         copy Seas0nPass\bin\Release\ICSharpCode.SharpZipLib.dll release\
         copy README.md release\
         copy Credits.rtf release\
-        if exist "C:\Program Files\7-Zip\7z.exe" (
-          "C:\Program Files\7-Zip\7z.exe" a -tzip Seas0nPass-Windows.zip release\*
-        ) else if exist "C:\Program Files (x86)\7-Zip\7z.exe" (
-          "C:\Program Files (x86)\7-Zip\7z.exe" a -tzip Seas0nPass-Windows.zip release\*
-        ) else (
-          echo "7z not found, using PowerShell Compress-Archive"
-          powershell -Command "Compress-Archive -Path release\* -DestinationPath Seas0nPass-Windows.zip -Force"
-        )
+        powershell -Command "Compress-Archive -Path release\* -DestinationPath Seas0nPass-Windows.zip -Force"
       shell: cmd
 
     - name: Upload build artifact
