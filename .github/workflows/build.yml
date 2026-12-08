@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-2019
+    runs-on: windows-latest
     permissions:
       contents: write
 
@@ -22,11 +22,6 @@ jobs:
 
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
-
-    - name: Install .NET Framework 4.0 Developer Pack
-      run: |
-        choco install netfx-4.0-devpack -y --no-progress
-      shell: cmd
 
     - name: Build Solution (Release, x86)
       run: msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.0 /verbosity:detailed
