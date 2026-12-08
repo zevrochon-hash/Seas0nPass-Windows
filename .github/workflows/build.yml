@@ -23,12 +23,6 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
 
-    - name: Check .NET Framework version
-      run: |
-        reg query "HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" /v Release
-        dir "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0"
-      shell: cmd
-
     - name: Build Solution (Release, x86)
       run: msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.0 /verbosity:detailed
       shell: cmd
