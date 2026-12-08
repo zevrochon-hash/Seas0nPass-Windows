@@ -249,13 +249,11 @@
     <PostBuildEvent>
     </PostBuildEvent>
   </PropertyGroup>
-  <PropertyGroup>
-    <PreBuildEvent>cd "$(ProjectDir)"
-SubWCRev . "Properties\AssemblyInfo.tpl" "Properties\AssemblyInfo.cs"
-del "$(ProjectDir)Resources\Binaries.zip"
-if $(ConfigurationName) == Release "$(SolutionDir)build\7z.exe" a -tzip -xr!?svn\* "$(ProjectDir)Resources\Binaries.zip" "$(ProjectDir)Resources\Binaries\*"
-if $(ConfigurationName) == Debug copy NUL "$(ProjectDir)Resources\Binaries.zip"</PreBuildEvent>
-  </PropertyGroup>
+  <!-- PreBuildEvent removed for GitHub Actions compatibility:
+       - SubWCRev is for Subversion, not Git
+       - 7z.exe not in solution directory
+       - Binaries.zip is now committed to repo
+  -->
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
