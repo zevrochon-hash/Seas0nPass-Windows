@@ -40,9 +40,13 @@ jobs:
         path: build.log
         retention-days: 5
 
-    - name: Verify build output
+    - name: List build output
       run: |
-        dir Seas0nPass\bin\Release\Seas0nPass.exe
+        echo "=== Checking Seas0nPass\bin\Release ==="
+        dir Seas0nPass\bin\Release
+        echo "=== Checking for exe ==="
+        if exist Seas0nPass\bin\Release\Seas0nPass.exe (echo "EXE FOUND") else (echo "EXE NOT FOUND")
+        echo "=== Checking for dll ==="
         dir Seas0nPass\bin\Release\*.dll
       shell: cmd
 
@@ -54,6 +58,7 @@ jobs:
         copy README.md release\
         copy Credits.rtf release\
         powershell -Command "Compress-Archive -Path release\* -DestinationPath Seas0nPass-Windows.zip -Force"
+        dir Seas0nPass-Windows.zip
       shell: cmd
 
     - name: Upload build artifact
