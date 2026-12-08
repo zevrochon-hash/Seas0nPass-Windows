@@ -23,6 +23,11 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
 
+    - name: Install .NET Framework 4.0 Targeting Pack
+      run: |
+        choco install netfx-4.0-devpack --version=4.0.30319 -y --no-progress --timeout=300
+      shell: cmd
+
     - name: Build Solution (Release, x86)
       run: msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.0 /verbosity:detailed
       shell: cmd
