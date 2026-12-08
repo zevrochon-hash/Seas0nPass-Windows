@@ -24,11 +24,7 @@ jobs:
       uses: microsoft/setup-msbuild@v2
 
     # .NET Framework 4.0 is pre-installed on windows-latest runners
-    # No need to install it via setup-dotnet (that's for .NET Core/.NET 5+)
-
-    - name: Restore NuGet packages
-      run: nuget restore Seas0nPass.sln
-      shell: cmd
+    # No NuGet packages to restore (ICSharpCode.SharpZipLib is in libs/ folder)
 
     - name: Build Solution (Release, x86)
       run: msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.0 /verbosity:minimal
