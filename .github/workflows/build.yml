@@ -29,7 +29,7 @@ jobs:
       shell: cmd
 
     - name: Build Solution (Release, x86)
-      run: msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.8 /verbosity:detailed
+      run: msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.8 /verbosity:diagnostic 2>&1
       shell: cmd
 
     - name: Verify build output
