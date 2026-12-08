@@ -23,9 +23,16 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
 
-    - name: Install .NET Framework 4.0 Targeting Pack
+    - name: Check .NET Framework reference assemblies
       run: |
-        choco install netfx-4.0-targetpack -y --no-progress
+        dir "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework"
+        echo "=== Checking for v4.0 ==="
+        if exist "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0" (
+          echo "v4.0 found"
+          dir "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0"
+        ) else (
+          echo "v4.0 NOT found"
+        )
       shell: cmd
 
     - name: Build Solution (Release, x86)
