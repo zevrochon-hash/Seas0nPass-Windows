@@ -23,9 +23,19 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
 
-    - name: Install .NET Framework 4.0 Targeting Pack
+    - name: Install .NET Framework 4.0 Targeting Pack via VS Installer
       run: |
-        choco install netfx-4.0-devpack --version=4.0.30319 -y --no-progress --timeout=300
+        "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vs_installer.exe" ^
+          add Microsoft.VisualStudio.Workload.ManagedDesktop ^
+          --includeRecommended ^
+          --quiet ^
+          --norestart ^
+          --wait
+      shell: cmd
+
+    - name: Verify .NET Framework 4.0 reference assemblies
+      run: |
+        dir "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0" 2>nul && echo "Found v4.0" || echo "NOT FOUND v4.0"
       shell: cmd
 
     - name: Build Solution (Release, x86)
