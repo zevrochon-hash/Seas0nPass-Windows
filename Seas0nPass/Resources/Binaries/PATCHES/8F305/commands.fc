@@ -1,7 +1,7 @@
 set $orig_filename AppleTV2,1_4.3_8F305_Restore.ipsw
 set $patched_filename AppleTV2,1_4.3_8F305_SP_Restore.ipsw
 set $folder AppleTV2,1_4.3_8F305
-set $downUrl http://appldnld.apple.com/AppleTV/041-0596.20110511.Zz7mC/AppleTV2,1_4.3_8F305_Restore.ipsw
+set $downUrl https://appldnld.apple.com/AppleTV/041-0596.20110511.Zz7mC/AppleTV2,1_4.3_8F305_Restore.ipsw
 set $needTether false
 set $save_iBEC false
 

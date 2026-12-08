@@ -139,6 +139,7 @@
     <Compile Include="Models\FirmwareVersion.cs" />
     <Compile Include="Models\FirmwareVersionDetector.cs" />
     <Compile Include="Models\ITunesAutomationModel.cs" />
+    <Compile Include="Models\ITunesComAutomationModel.cs" />
     <Compile Include="Models\FreeSpaceModel.cs" />
     <Compile Include="Models\ITunesInfoProvider.cs" />
     <Compile Include="Models\PatchCommandException.cs" />

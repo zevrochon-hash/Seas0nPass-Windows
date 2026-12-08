@@ -34,6 +34,17 @@ namespace Seas0nPass.Models
 
         public int Percentage { get; private set; }
 
+        static DownloadModel()
+        {
+            // Enable TLS 1.2 for .NET 4.0 (required for modern HTTPS downloads)
+            try
+            {
+                ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072; // TLS 1.2
+                ServicePointManager.SecurityProtocol |= (SecurityProtocolType)768;  // TLS 1.1
+            }
+            catch { }
+        }
+
         public DownloadModel()
         {
             webClient = new WebClient();
@@ -54,9 +65,26 @@ namespace Seas0nPass.Models
                 return;
             }
 
-            LogUtil.LogEvent("Starting download");
+            LogUtil.LogEvent($"Starting download from: {firmwareVersionModel.DownloadUri}");
 
-            webClient.DownloadFileAsync(new Uri(firmwareVersionModel.DownloadUri), fileName);
+            // Convert HTTP to HTTPS if needed (Apple's CDN now uses HTTPS)
+            string downloadUrl = firmwareVersionModel.DownloadUri;
+            if (downloadUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
+            {
+                downloadUrl = "https://" + downloadUrl.Substring(7);
+                LogUtil.LogEvent($"Converted to HTTPS: {downloadUrl}");
+            }
+
+            try
+            {
+                webClient.DownloadFileAsync(new Uri(downloadUrl), fileName);
+            }
+            catch (Exception ex)
+            {
+                LogUtil.LogEvent($"Download start failed: {ex.Message}");
+                if (DownloadFailed != null)
+                    DownloadFailed(this, new AsyncCompletedEventArgs(ex, false, null));
+            }
         }
 
         public void StartDownload()
@@ -131,4 +159,4 @@ namespace Seas0nPass.Models
             this.firmwareVersionModel = firmwareVersionModel;
         }
     }
-}
+}
