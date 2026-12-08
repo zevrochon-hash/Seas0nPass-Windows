@@ -22,7 +22,7 @@ Seas0nPass is a tool that creates a custom jailbroken IPSW firmware for the Appl
 
 - Windows 7 or later (x86 or x64)
 - Microsoft .NET Framework 4.0 or later
-- iTunes 10.5 or later (tested up to iTunes 12.x)
+- iTunes 10.5 or later this is the update in this fork. it should work with newer itunes.
 - Apple TV 2G (model A1378)
 - Micro USB cable
 - Aluminum Apple TV remote (white plastic remote will NOT work)
