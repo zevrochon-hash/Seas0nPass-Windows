@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
     permissions:
       contents: write
 
@@ -23,14 +23,10 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
 
-    - name: Install .NET Framework 4.0 Targeting Pack via VS Installer
+    - name: Install .NET Framework 4.0.3 Developer Pack
       run: |
-        "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vs_installer.exe" ^
-          add Microsoft.VisualStudio.Workload.ManagedDesktop ^
-          --includeRecommended ^
-          --quiet ^
-          --norestart ^
-          --wait
+        curl -L -o netfx403_devpack.exe "https://download.microsoft.com/download/2/5/6/256CCCFB-5341-4A8D-A27C-C6F16D89E65F/NDP40-KB2533523-x86-x64-DevPack.exe"
+        start /wait netfx403_devpack.exe /q /norestart
       shell: cmd
 
     - name: Verify .NET Framework 4.0 reference assemblies
