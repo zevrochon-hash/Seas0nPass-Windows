@@ -23,20 +23,13 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
 
-    - name: Install 7zip
+    - name: Verify .NET Framework 4.8 reference assemblies
       run: |
-        choco install 7zip -y --no-progress --timeout=120
-        echo "7z path: $(where 7z 2>nul || echo "NOT FOUND")"
-        "C:\Program Files\7-Zip\7z.exe" --version 2>nul || "C:\Program Files (x86)\7-Zip\7z.exe" --version 2>nul || echo "7z not found in standard locations"
-      shell: cmd
-
-    - name: Install .NET Framework 4.8 Targeting Pack
-      run: |
-        choco install netfx-4.8-devpack -y --no-progress --timeout=300
+        dir "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8" 2>nul && echo "Found v4.8" || echo "NOT FOUND v4.8"
       shell: cmd
 
     - name: Build Solution (Release, x86)
-      run: msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.8 /verbosity:detailed > build.log 2>&1 || (type build.log && exit 1)
+      run: msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.8 /verbosity:minimal > build.log 2>&1 || (type build.log && exit 1)
       shell: cmd
 
     - name: Upload build log
