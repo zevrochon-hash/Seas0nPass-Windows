@@ -90,6 +90,14 @@ namespace Seas0nPass.Models
             new PropertyCondition(AutomationElement.ClassNameProperty, "#32770")
         );
 
+        // Helper for case-insensitive contains (compatible with .NET Framework 4.8)
+        private static bool ContainsIgnoreCase(string source, string value)
+        {
+            if (string.IsNullOrEmpty(source) || string.IsNullOrEmpty(value))
+                return false;
+            return source.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
         public void Run()
         {
             LogUtil.LogEvent("Starting UI Automation...");
@@ -160,9 +168,9 @@ namespace Seas0nPass.Models
                     string name = window.Current.Name ?? "";
                     string className = window.Current.ClassName ?? "";
                     
-                    if (name.Contains("iTunes", StringComparison.OrdinalIgnoreCase) ||
-                        className.Contains("iTunes", StringComparison.OrdinalIgnoreCase) ||
-                        className.Contains("ITWindow", StringComparison.OrdinalIgnoreCase))
+                    if (ContainsIgnoreCase(name, "iTunes") ||
+                        ContainsIgnoreCase(className, "iTunes") ||
+                        ContainsIgnoreCase(className, "ITWindow"))
                     {
                         LogUtil.LogEvent($"Found potential iTunes window: Name='{name}', Class='{className}'");
                         return window;
@@ -364,8 +372,8 @@ namespace Seas0nPass.Models
                 string name = btn.Current.Name ?? "";
                 LogUtil.LogEvent($"Found button: '{name}'");
                 // Look for restore-like buttons
-                if (name.Contains("Restore", StringComparison.OrdinalIgnoreCase) ||
-                    name.Contains("Update", StringComparison.OrdinalIgnoreCase))
+                if (ContainsIgnoreCase(name, "Restore") ||
+                    ContainsIgnoreCase(name, "Update"))
                 {
                     return btn;
                 }
@@ -504,9 +512,9 @@ namespace Seas0nPass.Models
                     foreach (AutomationElement btn in buttons)
                     {
                         string btnName = btn.Current.Name ?? "";
-                        if (btnName.Contains("OK", StringComparison.OrdinalIgnoreCase) ||
-                            btnName.Contains("Yes", StringComparison.OrdinalIgnoreCase) ||
-                            btnName.Contains("Restore", StringComparison.OrdinalIgnoreCase))
+                        if (ContainsIgnoreCase(btnName, "OK") ||
+                            ContainsIgnoreCase(btnName, "Yes") ||
+                            ContainsIgnoreCase(btnName, "Restore"))
                         {
                             hasConfirmButton = true;
                             break;

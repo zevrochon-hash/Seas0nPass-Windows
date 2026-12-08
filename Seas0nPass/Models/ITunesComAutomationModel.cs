@@ -23,6 +23,14 @@ namespace Seas0nPass.Models
         private object _iTunesApp = null;
         private Type _iTunesAppType = null;
 
+        // Helper for case-insensitive contains (compatible with .NET Framework 4.8)
+        private static bool ContainsIgnoreCase(string source, string value)
+        {
+            if (string.IsNullOrEmpty(source) || string.IsNullOrEmpty(value))
+                return false;
+            return source.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
         public void Run()
         {
             LogUtil.LogEvent("Attempting iTunes COM automation...");
@@ -185,8 +193,8 @@ namespace Seas0nPass.Models
                 {
                     string name = (string)nameProperty.GetValue(source, null);
                     LogUtil.LogEvent($"Source name: {name}");
-                    if (name != null && (name.Contains("Apple TV", StringComparison.OrdinalIgnoreCase) ||
-                                        name.Contains("AppleTV", StringComparison.OrdinalIgnoreCase)))
+                    if (name != null && (ContainsIgnoreCase(name, "Apple TV") ||
+                                        ContainsIgnoreCase(name, "AppleTV")))
                     {
                         return true;
                     }
@@ -197,7 +205,7 @@ namespace Seas0nPass.Models
                 if (classProperty != null)
                 {
                     string className = (string)classProperty.GetValue(source, null);
-                    if (className != null && className.Contains("AppleTV", StringComparison.OrdinalIgnoreCase))
+                    if (className != null && ContainsIgnoreCase(className, "AppleTV"))
                     {
                         return true;
                     }
@@ -222,8 +230,8 @@ namespace Seas0nPass.Models
                     var methods = sourceType.GetMethods();
                     foreach (var m in methods)
                     {
-                        if (m.Name.Contains("Restore", StringComparison.OrdinalIgnoreCase) ||
-                            m.Name.Contains("Update", StringComparison.OrdinalIgnoreCase))
+                        if (ContainsIgnoreCase(m.Name, "Restore") ||
+                            ContainsIgnoreCase(m.Name, "Update"))
                         {
                             LogUtil.LogEvent($"Found potential restore method: {m.Name}");
                             restoreMethod = m;
