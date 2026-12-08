@@ -20,13 +20,14 @@ jobs:
       with:
         submodules: recursive
 
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+    - name: Setup MSBuild (Visual Studio 2022)
+      uses: microsoft/setup-msbuild@v2
       with:
-        dotnet-version: '8.0.x'
+        vs-version: '17.0'
 
-    - name: Build Solution with dotnet msbuild (Release, x86)
-      run: dotnet msbuild Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.0 /verbosity:detailed
+    - name: Build Solution (Release, x86)
+      run: |
+        "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\Bin\MSBuild.exe" Seas0nPass.sln /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.0 /verbosity:detailed
       shell: cmd
 
     - name: Verify build output
